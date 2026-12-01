@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Hair · Peluquería en Vicente López · Hablamos inglés</title>
+<meta name="description" content="Cortes, color y rulos en Av. Maipú 1415, Vicente López. 4,7 estrellas en Google. We speak English. Reservá tu turno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#111;--paper:#f2efe9;--lime:#d4ff3a;--pink:#ff4fa3;--blue:#3a5bff;--gris:#6b6b6b;--wa:#25d366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Space Grotesk",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:hidden}
+  a{color:inherit}
+  button,input{font-family:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+  .hl{background:var(--lime);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  [data-i18n]{transition:opacity .25s}
+  .swapping [data-i18n]{opacity:0}
+
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--pink);z-index:90}
+  #blob{position:fixed;width:180px;height:180px;border-radius:50%;background:var(--lime);mix-blend-mode:multiply;pointer-events:none;z-index:2;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;opacity:0}
+  .demo-bar{background:var(--ink);color:#ddd;font-size:13px;text-align:center;padding:8px 12px}
+  .demo-bar b{color:var(--lime)}
+
+  nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+  .logo{font-family:Anton,sans-serif;font-size:30px;text-decoration:none;letter-spacing:.02em}
+  .logo span{color:var(--pink)}
+  .nav-r{display:flex;align-items:center;gap:10px}
+  .lang{display:flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden;font-weight:700}
+  .lang button{border:0;background:transparent;padding:8px 12px;cursor:pointer;font-weight:700;font-size:14px}
+  .lang button.on{background:var(--ink);color:var(--lime)}
+  .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;border:2px solid var(--ink);border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .15s, box-shadow .15s;white-space:nowrap;background:#fff}
+  .btn:hover{transform:translate(-3px,-3px);box-shadow:4px 4px 0 var(--ink)}
+  .btn:active{transform:none;box-shadow:none}
+  .btn-lime{background:var(--lime)}
+  .btn-ink{background:var(--ink);color:#fff}
+  .btn-pink{background:var(--pink);color:#fff}
+  .btn-wa{background:var(--wa);color:#063b1b}
+  .btn-sm{padding:9px 16px;font-size:14px}
+  @media(max-width:560px){nav .btn-sm{display:none}}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;border-bottom:2px solid var(--ink)}
+  .hero .wrap{position:relative;z-index:3;padding-top:50px;padding-bottom:60px}
+  .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .tag{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px;background:#fff}
+  .tag.l{background:var(--lime)}
+  .dot{width:9px;height:9px;border-radius:50%;background:#16a34a;animation:pulse 1.4s infinite}
+  .dot.off{background:#dc2626;animation:none}
+  @keyframes pulse{50%{opacity:.3}}
+  .hero h1{font-size:clamp(64px,15vw,210px);margin-bottom:24px}
+  .hero h1 .row{display:block;overflow:hidden}
+  .hero h1 .row span{display:inline-block;transform:translateY(105%);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes up{to{transform:none}}
+  .hero h1 .out{-webkit-text-stroke:2px var(--ink);color:transparent}
+  .hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:end}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+  .lead{font-size:20px;max-width:30em;margin-bottom:26px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .sticker{justify-self:end;width:190px;height:190px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;text-align:center;border:2px solid var(--ink);position:relative;animation:wob 4s ease-in-out infinite}
+  @keyframes wob{50%{transform:rotate(8deg) scale(1.04)}}
+  .sticker b{font-family:Anton,sans-serif;font-size:58px;line-height:.9;display:block}
+  .sticker small{font-weight:700;font-size:13px;text-transform:uppercase}
+  .sticker svg{position:absolute;inset:-14px;animation:spin 14s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(max-width:860px){.sticker{justify-self:start;width:150px;height:150px}.sticker b{font-size:44px}}
+  .shape{position:absolute;z-index:1;border:2px solid var(--ink)}
+  .shape.s1{width:120px;height:120px;border-radius:50%;background:var(--blue);top:40px;right:6%;animation:fl 7s ease-in-out infinite}
+  .shape.s2{width:90px;height:90px;background:var(--lime);bottom:60px;right:30%;transform:rotate(18deg);animation:fl 9s ease-in-out infinite reverse}
+  @keyframes fl{50%{transform:translateY(-24px) rotate(30deg)}}
+  @media(max-width:860px){.shape.s1{width:70px;height:70px;top:20px}.shape.s2{display:none}}
+
+  .marquee{background:var(--ink);color:var(--lime);overflow:hidden;white-space:nowrap;border-bottom:2px solid var(--ink)}
+  .marquee .track{display:inline-block;padding:14px 0;animation:marq 22s linear infinite;font-family:Anton,sans-serif;font-size:30px;text-transform:uppercase}
+  .marquee span{margin:0 20px}
+  .marquee.rev{background:var(--lime);color:var(--ink)}
+  .marquee.rev .track{animation-direction:reverse}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  section{padding:90px 0;position:relative}
+  .kicker{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--ink);border-radius:99px;padding:5px 12px;background:#fff;margin-bottom:16px}
+  h2{font-size:clamp(48px,8vw,110px);margin-bottom:16px}
+  .sub{font-size:19px;max-width:34em;margin-bottom:40px;color:#333}
+  .reveal{opacity:0;transform:translateY(40px) rotate(-1deg);transition:opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}
+  .box{background:#fff;border:2px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink)}
+
+  /* SWIPE */
+  .swipe{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  @media(max-width:860px){.swipe{grid-template-columns:1fr}}
+  .deck{position:relative;height:440px;max-width:340px;width:100%;margin:0 auto;touch-action:none}
+  .card{position:absolute;inset:0;border:2px solid var(--ink);border-radius:26px;background:#fff;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;overflow:hidden;cursor:grab;user-select:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .card.drag{transition:none;cursor:grabbing}
+  .card .art{flex:1;display:grid;place-items:center;position:relative}
+  .card .art svg{width:70%;height:auto}
+  .card .info{padding:16px 18px;border-top:2px solid var(--ink)}
+  .card h3{font-size:34px}
+  .card p{font-size:14px;color:#444}
+  .stamp{position:absolute;top:22px;padding:4px 12px;border:3px solid;border-radius:10px;font-family:Anton,sans-serif;font-size:30px;text-transform:uppercase;opacity:0;transform:rotate(-12deg)}
+  .stamp.yes{left:18px;color:#16a34a}
+  .stamp.no{right:18px;color:#dc2626;transform:rotate(12deg)}
+  .deck-btns{display:flex;gap:16px;justify-content:center;margin-top:22px}
+  .round{width:64px;height:64px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:26px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s}
+  .round:active{transform:scale(.92)}
+  .likes{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;margin:14px 0 20px}
+  .like{border:2px solid var(--ink);border-radius:99px;padding:6px 12px;background:var(--lime);font-weight:700;font-size:14px;animation:pop .4s both}
+  @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+  .empty{color:var(--gris);font-size:15px}
+
+  /* TIPO DE PELO */
+  .types{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+  @media(max-width:760px){.types{grid-template-columns:1fr 1fr}}
+  .type{padding:20px 14px;border:2px solid var(--ink);border-radius:22px;background:#fff;cursor:pointer;text-align:center;transition:all .2s}
+  .type svg{width:70px;height:70px;margin-bottom:6px}
+  .type b{display:block;font-family:Anton,sans-serif;font-size:24px;text-transform:uppercase}
+  .type:hover{transform:translateY(-4px);box-shadow:4px 4px 0 var(--ink)}
+  .type.on{background:var(--ink);color:#fff}
+  .type.on svg path{stroke:var(--lime)}
+  .rec{padding:28px;display:none}
+  .rec.show{display:block;animation:pop .45s both}
+  .rec h3{font-size:44px;margin:6px 0 10px}
+
+  /* SERVICIOS */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:900px){.svc{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.svc{grid-template-columns:1fr}}
+  .s{padding:24px;border:2px solid var(--ink);border-radius:24px;background:#fff;transition:all .2s;position:relative;overflow:hidden}
+  .s:nth-child(3n+1){background:#fff}
+  .s:hover{transform:rotate(-1.5deg) translateY(-4px);box-shadow:6px 6px 0 var(--ink)}
+  .s:nth-child(2):hover{background:var(--lime)}.s:nth-child(4):hover{background:#ffd1e6}.s:nth-child(6):hover{background:#d6ddff}
+  .s .e{font-size:40px}
+  .s h3{font-size:34px;margin:6px 0}
+  .s p{color:#444;font-size:15px;margin-bottom:12px}
+  .s .pr{font-weight:700;font-size:18px}
+  .note{font-size:13px;color:var(--gris);margin-top:14px}
+
+  /* EQUIPO / RESEÑAS */
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:860px){.team{grid-template-columns:1fr}}
+  .tm{padding:24px;text-align:left}
+  .tm .av{width:74px;height:74px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:Anton,sans-serif;font-size:32px;margin-bottom:12px}
+  .tm h3{font-size:36px}
+  .tm small{font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.1em}
+  .tm p{margin-top:8px;color:#444}
+
+  /* TURNOS */
+  .booking{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:36px}
+  @media(max-width:900px){.booking{grid-template-columns:1fr;padding:22px}}
+  .booking > div{min-width:0}
+  .lbl{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:20px 0 10px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:10px 14px;border:2px solid var(--ink);border-radius:99px;background:#fff;font-weight:700;cursor:pointer;transition:all .15s}
+  .chip.on{background:var(--ink);color:var(--lime)}
+  .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+  .day{flex:0 0 auto;width:64px;padding:10px 0;border:2px solid var(--ink);border-radius:16px;background:#fff;text-align:center;cursor:pointer}
+  .day small{display:block;font-size:11px;font-weight:700;text-transform:uppercase}
+  .day b{font-family:Anton,sans-serif;font-size:28px;font-weight:400}
+  .day.on{background:var(--lime);box-shadow:3px 3px 0 var(--ink)}
+  .times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .time{padding:10px 0;border:2px solid var(--ink);border-radius:12px;background:#fff;font-weight:700;cursor:pointer}
+  .time.on{background:var(--pink);color:#fff}
+  .booking input{width:100%;padding:14px 16px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:15px;margin-bottom:10px}
+  .ticket{border:2px dashed var(--ink);border-radius:18px;padding:18px;margin:12px 0 16px;background:var(--paper)}
+  .ticket h4{font-family:Anton,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase}
+  .ticket .r{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ccc;padding-top:6px;margin-top:6px;font-size:14px}
+  .ticket .r span:last-child{text-align:right;font-weight:700}
+
+  .info{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+  @media(max-width:900px){.info{grid-template-columns:1fr}}
+  .status{display:flex;gap:12px;align-items:center;padding:12px 14px;border:2px solid var(--ink);border-radius:14px;margin-bottom:14px;font-weight:600}
+  .status.si{background:#dcfce7}.status.no{background:#fee2e2}
+  .status b{display:block}
+  .hours{width:100%;border-collapse:collapse;font-size:15px}
+  .hours td{padding:8px 0;border-bottom:1px solid #ddd}
+  .hours td:last-child{text-align:right;font-weight:700}
+  .hours tr.today td{color:var(--pink)}
+  .map{border:2px solid var(--ink);border-radius:26px;overflow:hidden;min-height:360px;box-shadow:6px 6px 0 var(--ink)}
+  .map iframe{width:100%;height:100%;min-height:360px;border:0;display:block;filter:grayscale(.6) contrast(1.1)}
+
+  .final{text-align:center;background:var(--ink);color:#fff;padding:110px 0}
+  .final h2{font-size:clamp(60px,13vw,180px)}
+  .final h2 .out{-webkit-text-stroke:2px var(--lime);color:transparent}
+  footer{border-top:2px solid var(--ink);font-size:14px;padding:26px 0 100px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  .fab{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);border:2px solid var(--ink);display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink);transition:transform .2s}
+  .fab:hover{transform:scale(1.08)}
+  .fab svg{width:30px;height:30px;fill:#fff}
+  .toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-30px);opacity:0;z-index:96;background:var(--lime);border:2px solid var(--ink);color:var(--ink);padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;transition:all .3s;pointer-events:none;box-shadow:3px 3px 0 var(--ink)}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="blob"></div>
+<div class="demo-bar"><b>Demo</b> · <span data-i18n="demo">Página de ejemplo hecha para Urban Hair. Servicios y precios son de muestra.</span></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">URBAN<span>HAIR</span></a>
+    <div class="nav-r">
+      <div class="lang" role="group" aria-label="Idioma"><button class="on" data-lang="es">ES</button><button data-lang="en">EN</button></div>
+      <a href="#turnos" class="btn btn-lime btn-sm" data-i18n="navBtn">Reservar</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="shape s1"></div><div class="shape s2"></div>
+  <div class="wrap">
+    <div class="tagrow">
+      <span class="tag"><span class="dot" id="heroDot"></span><span id="heroStatus">Av. Maipú 1415</span></span>
+      <span class="tag l">🇬🇧 We speak English</span>
+    </div>
+    <h1><span class="row"><span data-i18n="h1a">Tu pelo,</span></span><span class="row"><span class="out" style="animation-delay:.12s" data-i18n="h1b">tu estilo,</span></span><span class="row"><span style="animation-delay:.24s"><span class="hl" data-i18n="h1c">tu barrio.</span></span></span></h1>
+    <div class="hero-grid">
+      <div>
+        <p class="lead" data-i18n="lead">Cortes, color y especialistas en rulos en el corazón de Vicente López. Rápidos, cálidos y con un equipo que entiende de estilo.</p>
+        <div class="btns">
+          <a href="#turnos" class="btn btn-ink" data-i18n="cta1">Quiero mi turno →</a>
+          <a href="#inspo" class="btn btn-lime" data-i18n="cta2">Buscar inspiración</a>
+        </div>
+      </div>
+      <div class="sticker" aria-hidden="true">
+        <svg viewBox="0 0 220 220"><defs><path id="circ" d="M110,110 m-96,0 a96,96 0 1,1 192,0 a96,96 0 1,1 -192,0"/></defs><text font-family="Space Grotesk" font-weight="700" font-size="15" letter-spacing="4"><textPath href="#circ">★ 557 RESEÑAS ★ GOOGLE ★ VICENTE LÓPEZ ★</textPath></text></svg>
+        <div><b>4,7</b><small>★★★★★</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee"><div class="track" id="marq1"></div></div>
+
+<section id="inspo">
+  <div class="wrap">
+    <div class="swipe">
+      <div>
+        <span class="kicker reveal" data-i18n="inspoK">Inspiración</span>
+        <h2 class="reveal d1" data-i18n="inspoH">Swipe tu próximo look</h2>
+        <p class="sub reveal d2" data-i18n="inspoS">Deslizá a la derecha lo que te gusta y a la izquierda lo que no. Tus favoritos viajan con tu turno.</p>
+        <div class="lbl" data-i18n="likesL">Tus favoritos</div>
+        <div class="likes" id="likes"><span class="empty" data-i18n="likesE">Todavía nada. ¡Deslizá!</span></div>
+        <a href="#turnos" class="btn btn-pink" data-i18n="likesBtn">Reservar con mis favoritos</a>
+      </div>
+      <div>
+        <div class="deck" id="deck"></div>
+        <div class="deck-btns"><button class="round" id="nope" aria-label="No">✕</button><button class="round" id="yes" aria-label="Sí" style="background:var(--lime)">♥</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee rev"><div class="track" id="marq2"></div></div>
+
+<section id="rulos">
+  <div class="wrap">
+    <span class="kicker reveal" data-i18n="typeK">Tu tipo de pelo</span>
+    <h2 class="reveal d1" data-i18n="typeH">¿Cómo es tu pelo?</h2>
+    <p class="sub reveal d2" data-i18n="typeS">Tocá el que más se parece al tuyo y te decimos con quién y qué pedir.</p>
+    <div class="types reveal" id="types"></div>
+    <div class="box rec" id="rec"></div>
+  </div>
+</section>
+
+<section id="servicios" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker reveal" data-i18n="svcK">Servicios</span>
+    <h2 class="reveal d1" data-i18n="svcH">Lo que hacemos</h2>
+    <div class="svc" id="svc"></div>
+    <p class="note" data-i18n="svcN">Servicios y precios de muestra para la demo.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker reveal" data-i18n="teamK">El equipo</span>
+    <h2 class="reveal d1" data-i18n="teamH">Como una familia</h2>
+    <p class="sub reveal d2" data-i18n="teamS">Lo que más repiten las reseñas: te tratan como parte de la familia y saben de estilo.</p>
+    <div class="team" id="team"></div>
+    <p style="margin-top:22px" class="reveal"><a class="btn" href="https://www.instagram.com/urban_hair_peluqueria/" target="_blank" rel="noopener">📸 @urban_hair_peluqueria</a></p>
+  </div>
+</section>
+
+<section id="turnos" style="padding-top:0">
+  <div class="wrap">
+    <div class="box booking reveal">
+      <div>
+        <span class="kicker" data-i18n="bkK">Turnos</span>
+        <h2 style="font-size:clamp(44px,6vw,80px)" data-i18n="bkH">Reservá en 30 segundos</h2>
+        <div class="lbl" data-i18n="l1">1 · Servicio</div>
+        <div class="chips" id="bsvc"></div>
+        <div class="lbl" data-i18n="l2">2 · Con quién</div>
+        <div class="chips" id="bpro"></div>
+        <div class="lbl" data-i18n="l3">3 · Día</div>
+        <div class="days" id="days"></div>
+      </div>
+      <div>
+        <div class="lbl" data-i18n="l4">4 · Horario</div>
+        <div class="times" id="times"></div>
+        <div class="lbl" data-i18n="l5">5 · Tu nombre</div>
+        <input id="nombre" data-i18n-ph="name" placeholder="Nombre y apellido">
+        <div class="ticket" id="ticket"></div>
+        <button class="btn btn-wa" id="reservar" style="width:100%" data-i18n="send">Reservar por WhatsApp</button>
+        <p style="font-size:12px;color:var(--gris);margin-top:10px" data-i18n="conf">El turno queda confirmado cuando el salón te responde.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker reveal" data-i18n="ctK">Contacto</span>
+    <h2 class="reveal d1" data-i18n="ctH">Vení a vernos</h2>
+    <div class="info">
+      <div class="box reveal" style="padding:26px">
+        <div class="status" id="status"></div>
+        <table class="hours" id="hours"></table>
+        <p style="margin-top:14px">📍 <b>Av. Maipú 1415, Vicente López</b><br>📞 <a href="tel:+541147965492">11 4796-5492</a></p>
+        <div class="btns" style="margin-top:14px">
+          <a class="btn btn-wa btn-sm" data-wa="Hola Urban Hair! Quería hacer una consulta." href="#">WhatsApp</a>
+          <a class="btn btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=Av.+Maip%C3%BA+1415+Vicente+L%C3%B3pez" target="_blank" rel="noopener" data-i18n="how">Cómo llegar</a>
+        </div>
+      </div>
+      <div class="map reveal d1"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=Urban%20Hair%20peluquer%C3%ADa%2C%20Av.%20Maip%C3%BA%201415%2C%20Vicente%20L%C3%B3pez&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="reveal"><span data-i18n="fA">Nuevo look,</span><br><span class="out" data-i18n="fB">nueva vos.</span></h2>
+    <p class="reveal d1" style="font-size:19px;margin:20px auto 30px;max-width:30em;opacity:.85" data-i18n="fS">Reservá hoy y salí con el pelo que siempre quisiste.</p>
+    <a href="#turnos" class="btn btn-lime reveal d2" data-i18n="fBtn">Reservar ahora →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Urban Hair · Av. Maipú 1415, Vicente López</span>
+    <span>Demo diseñada por <b>[Tu nombre]</b></span>
+  </div>
+</footer>
+
+<a class="fab" data-wa="Hola Urban Hair! Quería pedir un turno." href="#" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.9 2 7L3 29l6.6-2.2c2 1.1 4.2 1.7 6.4 1.7 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1.3 1.3-3.8-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9 0-5.8 4.8-10.5 10.7-10.5s10.7 4.7 10.7 10.5S21.9 26.1 16 26.1z"/></svg>
+</a>
+<div class="toast" id="toast"></div>
+
+<script>
+  // ⚠️ El 11 4796-5492 parece un fijo: confirmar con el salón qué número tiene WhatsApp
+  const WA = "541147965492";
+  const $ = id => document.getElementById(id);
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const FINE = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  const fmt = n => "$" + n.toLocaleString("es-AR");
+  let lang = "es";
+  let toastT;
+  function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"),2000); }
+  const nowBA = () => new Date(new Date().toLocaleString("en-US",{timeZone:"America/Argentina/Buenos_Aires"}));
+
+  /* ---------- Textos ES / EN ---------- */
+  const T = {
+    es:{demo:"Página de ejemplo hecha para Urban Hair. Servicios y precios son de muestra.",navBtn:"Reservar",h1a:"Tu pelo,",h1b:"tu estilo,",h1c:"tu barrio.",lead:"Cortes, color y especialistas en rulos en el corazón de Vicente López. Rápidos, cálidos y con un equipo que entiende de estilo.",cta1:"Quiero mi turno →",cta2:"Buscar inspiración",inspoK:"Inspiración",inspoH:"Swipe tu próximo look",inspoS:"Deslizá a la derecha lo que te gusta y a la izquierda lo que no. Tus favoritos viajan con tu turno.",likesL:"Tus favoritos",likesE:"Todavía nada. ¡Deslizá!",likesBtn:"Reservar con mis favoritos",typeK:"Tu tipo de pelo",typeH:"¿Cómo es tu pelo?",typeS:"Tocá el que más se parece al tuyo y te decimos con quién y qué pedir.",svcK:"Servicios",svcH:"Lo que hacemos",svcN:"Servicios y precios de muestra para la demo.",teamK:"El equipo",teamH:"Como una familia",teamS:"Lo que más repiten las reseñas: te tratan como parte de la familia y saben de estilo.",bkK:"Turnos",bkH:"Reservá en 30 segundos",l1:"1 · Servicio",l2:"2 · Con quién",l3:"3 · Día",l4:"4 · Horario",l5:"5 · Tu nombre",name:"Nombre y apellido",send:"Reservar por WhatsApp",conf:"El turno queda confirmado cuando el salón te responde.",ctK:"Contacto",ctH:"Vení a vernos",how:"Cómo llegar",fA:"Nuevo look,",fB:"nueva vos.",fS:"Reservá hoy y salí con el pelo que siempre quisiste.",fBtn:"Reservar ahora →",
+        open:"Abierto ahora",closes:"Cierra en",closed:"Cerrado ahora",opens:"Abre",today:"hoy",tomorrow:"mañana",at:"a las",the:"el",book:"Igual podés reservar online.",dayNames:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],dayShort:["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],months:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],
+        tk:"Tu turno",svc:"Servicio",with:"Con",date:"Fecha",pick:"Elegí día y horario",likes:"Inspo",forName:"A nombre de",pickToast:"Elegí un día y un horario 📅",go:"🎉 ¡Listo! Te llevamos a WhatsApp",liked:"♥ Guardado en favoritos",anyone:"Sin preferencia",recFor:"Te recomendamos",recWith:"con",recBtn:"Reservar esto",
+        msg:"Hola Urban Hair! Quiero reservar un turno:",msgSvc:"Servicio",msgWith:"Con",msgInspo:"Me gustaron estos looks",
+        marq1:["Cortes","✦","Color","✦","Rulos","✦","Rubios","✦","We speak English","✦","4,7 ★ Google","✦"],marq2:["Rápidos","●","Cálidos","●","Con estilo","●","Vicente López","●"]},
+    en:{demo:"Sample page made for Urban Hair. Services and prices are placeholders.",navBtn:"Book",h1a:"Your hair,",h1b:"your style,",h1c:"your hood.",lead:"Cuts, color and curly hair specialists in the heart of Vicente López. Fast, friendly, and a team that knows style. We speak English!",cta1:"Book my appointment →",cta2:"Find inspiration",inspoK:"Inspiration",inspoH:"Swipe your next look",inspoS:"Swipe right on what you love, left on what you don't. Your favorites travel with your booking.",likesL:"Your favorites",likesE:"Nothing yet. Start swiping!",likesBtn:"Book with my favorites",typeK:"Your hair type",typeH:"What's your hair like?",typeS:"Tap the one closest to yours and we'll tell you who to book and what to ask for.",svcK:"Services",svcH:"What we do",svcN:"Sample services and prices for this demo.",teamK:"The team",teamH:"Like family",teamS:"What reviews say the most: they treat you like family and they know style.",bkK:"Booking",bkH:"Book in 30 seconds",l1:"1 · Service",l2:"2 · With",l3:"3 · Day",l4:"4 · Time",l5:"5 · Your name",name:"Full name",send:"Book on WhatsApp",conf:"Your booking is confirmed once the salon replies.",ctK:"Contact",ctH:"Come see us",how:"Directions",fA:"New look,",fB:"new you.",fS:"Book today and walk out with the hair you always wanted.",fBtn:"Book now →",
+        open:"Open now",closes:"Closes in",closed:"Closed now",opens:"Opens",today:"today",tomorrow:"tomorrow",at:"at",the:"on",book:"You can still book online.",dayNames:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],dayShort:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+        tk:"Your booking",svc:"Service",with:"With",date:"Date",pick:"Pick a day and time",likes:"Inspo",forName:"Name",pickToast:"Pick a day and time 📅",go:"🎉 Done! Taking you to WhatsApp",liked:"♥ Saved to favorites",anyone:"No preference",recFor:"We recommend",recWith:"with",recBtn:"Book this",
+        msg:"Hi Urban Hair! I'd like to book an appointment:",msgSvc:"Service",msgWith:"With",msgInspo:"Looks I liked",
+        marq1:["Cuts","✦","Color","✦","Curls","✦","Blondes","✦","Hablamos español","✦","4.7 ★ Google","✦"],marq2:["Fast","●","Friendly","●","Stylish","●","Vicente López","●"]}
+  };
+  const t = k => T[lang][k];
+
+  /* ---------- Datos ---------- */
+  const LOOKS = [
+    {es:["Bob texturizado","Corto, moderno y fácil de peinar."],en:["Textured bob","Short, modern and easy to style."],c:"#3a2216",s:"bob"},
+    {es:["Rubio miel","Luz cálida para todo el año."],en:["Honey blonde","Warm light all year round."],c:"#c99550",s:"long"},
+    {es:["Rulos definidos","Corte en seco para rulos felices."],en:["Defined curls","Dry cut for happy curls."],c:"#2b1a12",s:"curly"},
+    {es:["Shag con flequillo","Capas desordenadas con onda."],en:["Shag with bangs","Messy layers with attitude."],c:"#6b3a22",s:"shag"},
+    {es:["Rosa pastel","Para animarte a algo distinto."],en:["Pastel pink","Dare to try something new."],c:"#f4a3c4",s:"long"},
+    {es:["Pixie","Cortito, fresco y con actitud."],en:["Pixie cut","Short, fresh and bold."],c:"#1d1716",s:"pixie"}
+  ];
+  const SVC = [
+    {e:"✂️",es:["Corte","Lavado, corte y peinado."],en:["Haircut","Wash, cut and style."],p:17000},
+    {e:"🌀",es:["Corte de rulos","Corte en seco y definición."],en:["Curly cut","Dry cut and definition."],p:22000},
+    {e:"🎨",es:["Color","Raíz o color completo."],en:["Color","Root touch-up or full color."],p:30000},
+    {e:"🌟",es:["Rubios y mechas","Iluminación y matiz."],en:["Blondes & highlights","Lightening and toning."],p:45000},
+    {e:"💧",es:["Tratamiento","Nutrición y brillo."],en:["Treatment","Nourishment and shine."],p:20000},
+    {e:"💨",es:["Brushing","Para salir divina."],en:["Blowout","Ready to go out."],p:12000}
+  ];
+  const TEAM = [
+    {n:"Fran",c:"var(--lime)",es:["Corte y rulos","El especialista en rulos que mencionan las reseñas."],en:["Cuts & curls","The curly hair specialist reviews rave about."]},
+    {n:"Tere",c:"var(--pink)",es:["Color y estilo","“Una genia”, según sus clientas."],en:["Color & style","“A genius”, say her clients."]},
+    {n:"Equipo",c:"#d6ddff",es:["Todo el salón","Cálidos, rápidos y atentos con cada cliente."],en:["The whole salon","Warm, fast and attentive with every client."]}
+  ];
+  const TYPES = [
+    {k:"lacio",es:"Lacio",en:"Straight",d:"M15 10 L15 90 M35 10 L35 90 M55 10 L55 90 M75 10 L75 90",svc:0,pro:2},
+    {k:"ondas",es:"Ondulado",en:"Wavy",d:"M15 10 Q25 30 15 50 T15 90 M40 10 Q50 30 40 50 T40 90 M65 10 Q75 30 65 50 T65 90",svc:0,pro:2},
+    {k:"rulos",es:"Rulos",en:"Curly",d:"M20 15 a8 8 0 1 0 0.1 0 M20 45 a8 8 0 1 0 0.1 0 M20 75 a8 8 0 1 0 0.1 0 M55 25 a8 8 0 1 0 0.1 0 M55 55 a8 8 0 1 0 0.1 0 M55 85 a6 6 0 1 0 0.1 0",svc:1,pro:0},
+    {k:"crespo",es:"Crespo",en:"Coily",d:"M10 20 q5 -8 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 M10 45 q5 -8 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 M10 70 q5 -8 10 0 t10 0 t10 0 t10 0 t10 0 t10 0",svc:1,pro:0}
+  ];
+
+  /* ---------- Swipe ---------- */
+  const likes = [];
+  let deckI = 0;
+  function lookArt(l){
+    const paths = {
+      bob:"M60 60 C 40 120 50 160 70 170 L 150 170 C 170 160 180 120 160 60 C 150 30 70 30 60 60z",
+      long:"M60 60 C 30 140 40 220 60 250 L 160 250 C 180 220 190 140 160 60 C 150 30 70 30 60 60z",
+      curly:"M55 60 C 20 90 30 130 40 160 C 20 180 40 220 70 215 L 150 215 C 180 220 200 180 180 160 C 190 130 200 90 165 60 C 150 25 70 25 55 60z",
+      shag:"M60 60 C 40 100 60 120 45 150 C 40 175 60 190 70 200 L 150 200 C 160 190 180 175 175 150 C 160 120 180 100 160 60 C 150 30 70 30 60 60z",
+      pixie:"M68 62 C 58 90 62 110 72 118 L 148 118 C 158 110 162 90 152 62 C 145 36 75 36 68 62z"
+    };
+    return `<svg viewBox="0 0 220 260"><path d="${paths[l.s]}" fill="${l.c}" stroke="#111" stroke-width="3"/><ellipse cx="110" cy="105" rx="38" ry="46" fill="#f1cdb4" stroke="#111" stroke-width="3"/>${l.s==="shag"?`<path d="M74 80 Q110 60 146 80 L146 92 Q110 78 74 92z" fill="${l.c}" stroke="#111" stroke-width="3"/>`:""}<circle cx="96" cy="102" r="4" fill="#111"/><circle cx="124" cy="102" r="4" fill="#111"/><path d="M98 124 q12 10 24 0" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M80 170 Q110 150 140 170 L150 260 H70z" fill="#111"/></svg>`;
+  }
+  const BG = ["#d4ff3a","#ffd1e6","#d6ddff","#fff3b0","#c8f7dc","#ffe0cc"];
+  function renderDeck(){
+    const d=$("deck"); d.innerHTML="";
+    for(let k=Math.min(deckI+2,deckI+LOOKS.length-1); k>=deckI; k--){
+      const i=k%LOOKS.length, l=LOOKS[i], depth=k-deckI;
+      const c=document.createElement("div"); c.className="card"; c.dataset.i=i;
+      c.style.transform=`translateY(${depth*10}px) scale(${1-depth*.04}) rotate(${depth?(depth%2?2:-2):0}deg)`; c.style.zIndex=10-depth;
+      c.innerHTML=`<span class="stamp yes">${lang==="es"?"Me gusta":"Like"}</span><span class="stamp no">${lang==="es"?"Paso":"Nope"}</span><div class="art" style="background:${BG[i]}">${lookArt(l)}</div><div class="info"><h3>${l[lang][0]}</h3><p>${l[lang][1]}</p></div>`;
+      d.appendChild(c);
+    }
+    bindTop();
+  }
+  function bindTop(){
+    const top=$("deck").lastElementChild; if(!top) return;
+    let sx=0, dx=0, down=false;
+    top.addEventListener("pointerdown",e=>{ down=true; sx=e.clientX; top.classList.add("drag"); top.setPointerCapture(e.pointerId); });
+    top.addEventListener("pointermove",e=>{ if(!down) return; dx=e.clientX-sx; top.style.transform=`translateX(${dx}px) rotate(${dx/14}deg)`; top.querySelector(".yes").style.opacity=Math.max(0,dx/100); top.querySelector(".no").style.opacity=Math.max(0,-dx/100); });
+    const end=()=>{ if(!down) return; down=false; top.classList.remove("drag"); if(Math.abs(dx)>90) fling(dx>0); else { top.style.transform=""; top.querySelectorAll(".stamp").forEach(s=>s.style.opacity=0); } dx=0; };
+    top.addEventListener("pointerup",end); top.addEventListener("pointercancel",end);
+  }
+  function fling(like){
+    const top=$("deck").lastElementChild; if(!top) return;
+    const i=+top.dataset.i;
+    top.querySelector(like?".yes":".no").style.opacity=1;
+    top.style.transform=`translateX(${like?600:-600}px) rotate(${like?30:-30}deg)`;
+    if(like && !likes.includes(i)){ likes.push(i); renderLikes(); toast(t("liked")); }
+    setTimeout(()=>{ deckI++; renderDeck(); }, 300);
+  }
+  function renderLikes(){ $("likes").innerHTML = likes.length ? likes.map(i=>`<span class="like">♥ ${LOOKS[i][lang][0]}</span>`).join("") : `<span class="empty">${t("likesE")}</span>`; ticket(); }
+  $("yes").onclick=()=>fling(true); $("nope").onclick=()=>fling(false);
+
+  /* ---------- Tipo de pelo ---------- */
+  let typeSel=null;
+  function renderTypes(){ $("types").innerHTML = TYPES.map((x,i)=>`<button class="type ${typeSel===i?"on":""}" data-i="${i}"><svg viewBox="0 0 90 100"><path d="${x.d}" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/></svg><b>${x[lang]}</b></button>`).join(""); if(typeSel!==null) showRec(); }
+  function showRec(){
+    const x=TYPES[typeSel], s=SVC[x.svc], p=TEAM[x.pro];
+    $("rec").innerHTML = `<span class="kicker">${t("recFor")}</span><h3>${s.e} ${s[lang][0]} ${t("recWith")} ${p.n}</h3><p style="margin-bottom:16px">${p[lang][1]}</p><button class="btn btn-ink" id="recBtn">${t("recBtn")} →</button>`;
+    $("rec").classList.remove("show"); void $("rec").offsetWidth; $("rec").classList.add("show");
+    $("recBtn").onclick=()=>{ bSvc=x.svc; bPro=x.pro; renderBooking(); $("turnos").scrollIntoView({behavior:RM?"auto":"smooth"}); };
+  }
+  $("types").addEventListener("click",e=>{ const b=e.target.closest(".type"); if(!b) return; typeSel=+b.dataset.i; renderTypes(); });
+
+  /* ---------- Servicios y equipo ---------- */
+  function renderSvc(){ $("svc").innerHTML = SVC.map(s=>`<div class="s reveal in"><div class="e">${s.e}</div><h3>${s[lang][0]}</h3><p>${s[lang][1]}</p><div class="pr">${fmt(s.p)}</div></div>`).join(""); }
+  function renderTeam(){ $("team").innerHTML = TEAM.map(m=>`<div class="box tm reveal in"><div class="av" style="background:${m.c}">${m.n[0]}</div><h3>${m.n}</h3><small>${m[lang][0]}</small><p>${m[lang][1]}</p></div>`).join(""); }
+
+  /* ---------- Turnos ---------- */
+  const H = {0:[],1:[],2:[[540,1140]],3:[[540,1140]],4:[[540,1140]],5:[[540,1140]],6:[[540,1140]]};
+  const HORAS=["09:00","10:00","11:00","12:00","14:00","15:00","16:00","17:00"];
+  let bSvc=0, bPro=2, selDay=null, selTime=null;
+  const days=[]; { const d=nowBA(); d.setHours(0,0,0,0); while(days.length<10){ d.setDate(d.getDate()+1); if(H[d.getDay()].length) days.push(new Date(d)); } }
+  function proName(i){ return i===2 ? t("anyone") : TEAM[i].n; }
+  function renderBooking(){
+    $("bsvc").innerHTML = SVC.map((s,i)=>`<button class="chip ${i===bSvc?"on":""}" data-i="${i}">${s.e} ${s[lang][0]}</button>`).join("");
+    $("bpro").innerHTML = [0,1,2].map(i=>`<button class="chip ${i===bPro?"on":""}" data-i="${i}">${proName(i)}</button>`).join("");
+    $("days").innerHTML = days.map((d,i)=>`<button class="day ${i===selDay?"on":""}" data-i="${i}"><small>${t("dayShort")[d.getDay()]}</small><b>${d.getDate()}</b><small>${t("months")[d.getMonth()]}</small></button>`).join("");
+    const seed=selDay===null?0:days[selDay].getDate();
+    $("times").innerHTML = HORAS.map((h,i)=>{ const off=selDay===null||((seed*5+i*3)%4===0); return `<button class="time ${selTime===h?"on":""}" data-h="${h}" ${off?"disabled style=\"opacity:.3;cursor:not-allowed\"":""}>${h}</button>`; }).join("");
+    ticket();
+  }
+  $("bsvc").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(b){ bSvc=+b.dataset.i; renderBooking(); } });
+  $("bpro").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(b){ bPro=+b.dataset.i; renderBooking(); } });
+  $("days").addEventListener("click",e=>{ const b=e.target.closest(".day"); if(b){ selDay=+b.dataset.i; selTime=null; renderBooking(); } });
+  $("times").addEventListener("click",e=>{ const b=e.target.closest(".time"); if(b && !b.disabled){ selTime=b.dataset.h; renderBooking(); } });
+  $("nombre").addEventListener("input",ticket);
+  function fecha(){ const d=days[selDay]; return `${t("dayNames")[d.getDay()]} ${d.getDate()} ${t("months")[d.getMonth()]}`; }
+  function ticket(){
+    $("ticket").innerHTML = `<h4>${t("tk")} ✂️</h4><div class="r"><span>${t("svc")}</span><span>${SVC[bSvc][lang][0]}</span></div><div class="r"><span>${t("with")}</span><span>${proName(bPro)}</span></div><div class="r"><span>${t("date")}</span><span>${selDay===null?t("pick"):fecha()+(selTime?" · "+selTime:"")}</span></div>${likes.length?`<div class="r"><span>${t("likes")}</span><span>${likes.map(i=>LOOKS[i][lang][0]).join(", ")}</span></div>`:""}${$("nombre").value?`<div class="r"><span>${t("forName")}</span><span>${$("nombre").value}</span></div>`:""}`;
+  }
+  $("reservar").onclick=()=>{
+    if(selDay===null||!selTime){ toast(t("pickToast")); return; }
+    let msg=`${t("msg")}\n\n✂️ ${t("msgSvc")}: ${SVC[bSvc][lang][0]}\n👤 ${t("msgWith")}: ${proName(bPro)}\n📅 ${fecha()} · ${selTime}`;
+    if(likes.length) msg+=`\n♥ ${t("msgInspo")}: ${likes.map(i=>LOOKS[i][lang][0]).join(", ")}`;
+    if($("nombre").value.trim()) msg+=`\n🙋 ${$("nombre").value.trim()}`;
+    toast(t("go")); setTimeout(()=>window.open(waLink(msg),"_blank"),700);
+  };
+
+  /* ---------- Horarios en vivo ---------- */
+  const hhmm=m=>`${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
+  const dur=m=>m>=60?`${Math.floor(m/60)} h ${m%60} min`:`${m} min`;
+  function renderHours(){
+    const n=nowBA(), d=n.getDay(), m=n.getHours()*60+n.getMinutes(), N=t("dayNames");
+    $("hours").innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?"today":""}"><td>${N[i]}</td><td>${H[i].length?H[i].map(x=>`${hhmm(x[0])} – ${hhmm(x[1])}`).join(", "):(lang==="es"?"Cerrado":"Closed")}</td></tr>`).join("");
+    const cur=H[d].find(x=>m>=x[0]&&m<x[1]);
+    if(cur){ $("status").className="status si"; $("status").innerHTML=`<span style="font-size:22px">🟢</span><div><b>${t("open")}</b>${t("closes")} ${dur(cur[1]-m)}</div>`; $("heroDot").classList.remove("off"); $("heroStatus").textContent=`${t("open")} · Av. Maipú 1415`; }
+    else { let msg=""; const later=H[d].find(x=>x[0]>m); if(later) msg=`${t("opens")} ${t("today")} ${t("at")} ${hhmm(later[0])}`; else { for(let k=1;k<=7;k++){ const dd=(d+k)%7; if(H[dd].length){ msg=`${t("opens")} ${k===1?t("tomorrow"):t("the")+" "+N[dd]} ${t("at")} ${hhmm(H[dd][0][0])}`; break; } } }
+      $("status").className="status no"; $("status").innerHTML=`<span style="font-size:22px">🌙</span><div><b>${t("closed")}</b>${msg}. ${t("book")}</div>`; $("heroDot").classList.add("off"); $("heroStatus").textContent=`${t("closed")} · ${msg}`; }
+  }
+
+  /* ---------- Cambio de idioma ---------- */
+  function applyLang(animate){
+    document.documentElement.lang = lang;
+    const go=()=>{
+      document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=T[lang][el.dataset.i18n]; if(typeof v==="string") el.textContent=v; });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=T[lang][el.dataset.i18nPh]);
+      $("marq1").innerHTML=[...t("marq1"),...t("marq1"),...t("marq1")].map(x=>`<span>${x}</span>`).join("");
+      $("marq2").innerHTML=[...t("marq2"),...t("marq2"),...t("marq2"),...t("marq2")].map(x=>`<span>${x}</span>`).join("");
+      renderDeck(); renderLikes(); renderTypes(); renderSvc(); renderTeam(); renderBooking(); renderHours();
+      document.body.classList.remove("swapping");
+    };
+    if(animate && !RM){ document.body.classList.add("swapping"); setTimeout(go,250); } else go();
+    document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+  }
+  document.querySelector(".lang").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||b.dataset.lang===lang) return; lang=b.dataset.lang; applyLang(true); toast(lang==="en"?"🇬🇧 Switched to English":"🇦🇷 Cambiado a español"); });
+  applyLang(false);
+  setInterval(renderHours,60000);
+
+  /* ---------- Varios ---------- */
+  document.querySelectorAll("[data-wa]").forEach(a=>{ a.href=waLink(a.dataset.wa); a.target="_blank"; a.rel="noopener"; });
+  if(FINE && !RM){
+    const blob=$("blob"); let bx=0,by=0,tx=0,ty=0;
+    addEventListener("pointermove",e=>{ tx=e.clientX; ty=e.clientY; blob.style.opacity=.85; });
+    (function f(){ bx+=(tx-bx)*.12; by+=(ty-by)*.12; blob.style.left=bx+"px"; blob.style.top=by+"px"; requestAnimationFrame(f); })();
+    document.addEventListener("pointerover",e=>{ const hot=e.target.closest(".btn,.card,.type,.chip,.day,.time"); blob.style.width=blob.style.height=hot?"70px":"180px"; blob.style.background=hot?"var(--pink)":"var(--lime)"; });
+  }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  function onScroll(){ const h=document.documentElement.scrollHeight-innerHeight; $("progress").style.width=(scrollY/h*100)+"%"; }
+  addEventListener("scroll",onScroll,{passive:true}); onScroll();
+</script>
+</body>
+</html>
